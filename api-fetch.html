@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather API Fetch</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      background: #eef3f7;
+    }
+
+    .box {
+      max-width: 400px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #bbb;
+    }
+
+    button {
+      background: #4a90e2;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>Weather Checker</h2>
+    <p>City: <input id="city" placeholder="Enter city (ex: Mumbai)" /></p>
+    <button onclick="getWeather()">Get Weather</button>
+
+    <h3 id="result"></h3>
+  </div>
+
+  <script>
+    async function getWeather() {
+      const city = document.getElementById("city").value;
+      if (!city) return alert("Enter a city!");
+
+      const url = `https://geocoding-api.open-meteo.com/v1/search?name=${city}`;
+
+      const geo = await fetch(url).then(r => r.json());
+
+      if (!geo.results) {
+        document.getElementById("result").innerText = "City not found!";
+        return;
+      }
+
+      const { latitude, longitude } = geo.results[0];
+
+      const weatherURL = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
+
+      const data = await fetch(weatherURL).then(r => r.json());
+
+      document.getElementById("result").innerText =
+        `Temperature: ${data.current_weather.temperature}°C`;
+    }
+  </script>
+
+</body>
+</html>

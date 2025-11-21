@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Quiz</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+
+    .quiz-box {
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+    }
+
+    button {
+      background: #4a90e2;
+      padding: 10px 20px;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="quiz-box">
+    <h2 id="question">Loading...</h2>
+
+    <div id="answers"></div>
+
+    <button onclick="nextQuestion()">Next</button>
+    <h3 id="scoreBox"></h3>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "What is HTML?",
+        options: ["Programming Language", "Markup Language", "Database"],
+        answer: 1,
+      },
+      {
+        question: "CSS stands for?",
+        options: ["Color Style Sheet", "Cascading Style Sheets", "Coding Style Script"],
+        answer: 1,
+      },
+      {
+        question: "JS is used for?",
+        options: ["Styling", "Structure", "Interactivity"],
+        answer: 2,
+      },
+    ];
+
+    let index = 0, score = 0;
+
+    function loadQuestion() {
+      const q = quizData[index];
+      document.getElementById("question").innerText = q.question;
+
+      const answersDiv = document.getElementById("answers");
+      answersDiv.innerHTML = "";
+
+      q.options.forEach((opt, i) => {
+        answersDiv.innerHTML += `
+          <div>
+            <input type="radio" name="answer" value="${i}" /> ${opt}
+          </div>
+        `;
+      });
+    }
+
+    function nextQuestion() {
+      const selected = document.querySelector("input[name='answer']:checked");
+
+      if (selected && selected.value == quizData[index].answer) {
+        score++;
+      }
+
+      index++;
+
+      if (index < quizData.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("scoreBox").innerText = "Your Score: " + score + "/" + quizData.length;
+      }
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
